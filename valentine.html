@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff7aa2, #ff4d6d);
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+  }
+
+  .container {
+    text-align: center;
+    z-index: 2;
+    max-width: 90vw;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    margin-bottom: 15px;
+  }
+
+  button {
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yes {
+    background: #ff165d;
+    color: white;
+  }
+
+  #no {
+    background: #ffb3c6;
+    position: absolute;
+  }
+
+  #loveMessage {
+    display: none;
+    font-size: 1.9rem;
+    margin: 20px 0;
+  }
+
+  /* floating hearts */
+  .heart {
+    position: absolute;
+    color: #c9184a;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  /* ghibli image */
+  .ghibli-single {
+    display: none;
+    margin-top: 15px;
+  }
+
+  .ghibli-single img {
+    max-height: 40vh;
+    max-width: 90vw;
+    width: auto;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(255, 0, 100, 0.45);
+    animation: fadeIn 1.2s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will you be my Valentine, Harsh? ❤️</h1>
+
+  <button id="yes" onclick="acceptLove()">Yes 💖</button>
+  <button id="no">No 😔</button>
+
+  <!-- MESSAGE FIRST -->
+  <div id="loveMessage">hehe, i love you more 🥰</div>
+
+  <!-- IMAGE BELOW MESSAGE -->
+  <div id="gallery" class="ghibli-single">
+    <img src="ghibli-collage.jpeg" alt="Our Ghibli Moment 💕">
+  </div>
+</div>
+
+<audio id="music" src="dil-na-janeya.mp3"></audio>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const texts = [
+    "No 😔",
+    "Think again 🤪",
+    "You don’t have any option",
+    "Click Yes"
+  ];
+  let index = 0;
+
+  noBtn.addEventListener("mouseover", moveNo);
+  noBtn.addEventListener("touchstart", moveNo);
+
+  function moveNo() {
+    index = (index + 1) % texts.length;
+    noBtn.innerText = texts[index];
+
+    noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 120) + "px";
+  }
+
+  function acceptLove() {
+    // remove NO forever
+    noBtn.style.display = "none";
+
+    // show message + image
+    document.getElementById("loveMessage").style.display = "block";
+    document.getElementById("gallery").style.display = "block";
+
+    // play music
+    const music = document.getElementById("music");
+    music.currentTime = 0;
+    music.play().catch(() => {});
+
+    launchConfetti();
+  }
+
+  // floating hearts ❤️
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 12 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 250);
+
+  // confetti 🎉
+  function launchConfetti() {
+    for (let i = 0; i < 200; i++) {
+      const conf = document.createElement("div");
+      conf.style.position = "fixed";
+      conf.style.width = "10px";
+      conf.style.height = "14px";
+      conf.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 60%)`;
+      conf.style.left = Math.random() * window.innerWidth + "px";
+      conf.style.top = "-20px";
+      conf.style.zIndex = 9999;
+
+      document.body.appendChild(conf);
+
+      conf.animate(
+        [
+          { transform: "rotate(0deg)", top: "-20px", opacity: 1 },
+          { transform: "rotate(720deg)", top: window.innerHeight + "px", opacity: 0 }
+        ],
+        {
+          duration: 3000 + Math.random() * 2000,
+          easing: "ease-out"
+        }
+      ).onfinish = () => conf.remove();
+    }
+  }
+</script>
+
+</body>
+</html>
